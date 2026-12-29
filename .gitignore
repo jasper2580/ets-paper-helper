@@ -3,11 +3,12 @@ bin/
 obj/
 dist/
 build/
+build_obf/
+dist_obf/
 __pycache__/
 *.pyc
 
 # 发布产物（走 Releases，不入库）
-发布/
 *.exe
 
 # IDE / 系统
@@ -16,7 +17,3 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
-
-# 本地私有文件
-客户端日志原始索引/
-项目分析报告.md
