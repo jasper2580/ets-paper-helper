@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:EtsPaperHelper.Views"
+        x:Class="EtsPaperHelper.Views.MainWindow"
+        Title="ETS 试卷助手"
+        Width="1280" Height="800"
+        MinWidth="820" MinHeight="520"
+        Icon="/app.ico"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal"
+        UseLayoutRounding="True"
+        Background="{DynamicResource AppBgBrush}">
+
+  <Grid RowDefinitions="*,Auto">
+
+    <Grid Grid.Row="0">
+
+      <ContentControl Name="PageHost"/>
+
+      <Panel Name="ToastHost"
+             HorizontalAlignment="Right" VerticalAlignment="Bottom"
+             Margin="0,0,18,14" ZIndex="70"/>
+
+    </Grid>
+
+    <views:MediaBar x:Name="MediaBarCtl" Grid.Row="1" Margin="14,0,14,10"/>
+
+  </Grid>
+</Window>

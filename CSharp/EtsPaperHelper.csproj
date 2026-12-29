@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationHighDpiAware>true</ApplicationHighDpiAware>
+    <AssemblyName>ETSPaperHelper</AssemblyName>
+    <RootNamespace>EtsPaperHelper</RootNamespace>
+    <ApplicationTitle>ETS 试卷助手</ApplicationTitle>
+    <Icon>app.ico</Icon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>CS0649;CS0169;CS0414;CS1998;CS8632</NoWarn>
+    <IncludeNativeAssetsForAvalonia>true</IncludeNativeAssetsForAvalonia>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- 窗口图标：必须作为 AvaloniaResource 打进程序集，单文件发布时才会被 bundle 进去 -->
+  <ItemGroup>
+    <AvaloniaResource Include="app.ico" />
+    <None Remove="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.0" />
+  </ItemGroup>
+
+</Project>

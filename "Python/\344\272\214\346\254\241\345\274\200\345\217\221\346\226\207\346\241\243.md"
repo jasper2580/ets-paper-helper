@@ -1,0 +1,178 @@
+# ETS 试卷助手 — 二次开发文档
+
+> 版本：2026-10-02（图标版 / 单窗口向导版）
+> 本文档面向**没有任何历史记忆**的新开发者/AI 助手，目标：读完即可上手二次开发。
+
+---
+
+## 一、项目是什么
+
+一个 Windows 桌面工具（PyInstaller 单文件 exe），在**本机已安装「讯飞 E 听说」学生客户端**的前提下：
+
+1. 自动扫描客户端安装目录，找到已下载的加密内容包 `content_*.zip`（ZipCrypto 加密）；
+2. **纯内存解密**（零落盘），按整卷还原 题目 / 选项 / 音频 / 图片 / 答案；
+3. Tkinter 界面浏览试卷，支持导出 HTML。
+
+最终交付物：桌面 `ETS试卷助手.exe`（约 17MB，`--onefile --windowed`）。
+
+---
+
+## 二、文件清单
+
+| 文件 | 作用 | 二开必读 |
+|---|---|---|
+| `ets_paper_gui.py` | 全部 GUI（约 2500 行，Tkinter，无第三方 UI 库） | ★★★ |
+| `ets_zipdecrypt.py` | 解密模块（纯标准库：zipfile/hashlib） | ★★★ |
+| `build_exe.py` | 一键打包脚本（封装 PyInstaller 命令 + 拷贝到桌面） | ★★ |
+| `make_obf.py` | 生成混淆版源码到 `build_obf/`（python-minifier） | ★ |
+| `app.ico` | 程序图标（纯 BMP 条目，**不要放 256px 档**，见"坑"） | ★★ |
+| `raw.jpg` | 图标原图（1080×1064 二次元头像） | 换图标时用 |
+| `apply_icon.py` | PE 级图标修补兜底脚本（正常流程用不到） | 了解即可 |
+| `dist/ETSPaperHelper.exe` | 原版构建产物 | — |
+| `dist_obf/ETSPaperHelper_obf.exe` | 混淆版构建产物 | — |
+
+运行环境：Python 3.13（自带 tkinter，任意安装方式均可）。第三方依赖仅 Pillow（处理图片缩放/图标生成）+ PyInstaller（打包）+ python-minifier（混淆，可选）。
+
+---
+
+## 三、核心原理（ets_zipdecrypt.py）
+
+来自自客户端 JS 包（f_000003），算法：
+
+1. 每个 `content_*.zip` 尾部固定追加 **336 字节密码信息块**：
+   - `[0:8]` company = `"MSTCHINA"`，`[8:16]` version
+   - `[16:144]` pwd（原始密码，去 `\x00` 后 trim）
+   - `[144:176]` productid = `"EPLAT"`，`[176:304]` keySerialNum，`[304:336]` thisAnswer
+2. 解压密码 = `md5(pwd).upper() + md5(md5(pwd).upper()).upper()`
+3. zip 是传统 ZipCrypto（method=8），`zipfile.ZipFile(..., pwd=...)` 直接解。
+4. 资源包分支 `derive_resource_password`：尾部 40 字节，utf8 解码后从第 8 字符截取，密码 = md5 链。
+
+关键函数：
+
+```python
+decode_tree_memory(only_sets=None, verbose=False, roots=None)
+    # 纯内存版（GUI 用的就是它）。不落盘、不读历史缓存。
+    # 返回 {set_id: {包名: {"content.json": obj, "info.json": obj, ...}}}
+open_decoded_zips(zip_path)
+    # 打开单个加密 zip（用「体积最小成员」试密码）
+_resources_roots()
+    # 客户端资源根目录，形如 <安装目录>\temp\resources
+```
+
+资源目录定位：默认扫 `C:\Program Files (x86)\ETS\temp\resources` 等（见 `_resources_roots`），GUI 侧另有**安装目录打分探测**：
+
+- `detect_install_dirs()`：候选目录打分（有 `temp\resources` +100、有 `logs` +25、目录名含 ETS/听说 +40、有主 exe +20），强信号过滤。
+- `_registry_install_dirs()`：从注册表卸载项找候选。
+
+---
+
+## 四、GUI 结构（ets_paper_gui.py）
+
+单窗口三屏向导（同一 `App(tk.Tk)`，切 frame，无 Toplevel 弹窗）：
+
+```
+App.__init__
+ ├─ self._apply_window_icon()      # 设置窗口/任务栏图标（内嵌 base64 PNG）
+ ├─ _show_agreement()              # 第 1 屏：免责声明（AG_SECTIONS 四卡版式）
+ │    └─ 同意复选框 → _cfg_save("agree_ack","1")
+ ├─ _dirpage_* + enter_main()      # 第 2 屏：选安装目录（Listbox 候选 + 打分✔）
+ │    └─ enter_main(): 先 _build_ui() 再 refresh_scan()（顺序不能反！）
+ └─ 主界面                          # 第 3 屏：左栏 SetList 试卷卡 + 右栏题目详情
+```
+
+要点：
+
+- **配置**：`_cfg_load()/_cfg_save(key,value)` 存 `%APPDATA%\...\config.ini`。键：`agree_ack`、`install_dir`、`geo_agree`、`geo_main`（窗口位置记忆）。
+- **免责声明内容**：改 `AG_SECTIONS`（第 2004 行附近），结构化四卡（一/二/三/关于），免责卡红顶+编号红徽章。
+- **底部声明**：`_build_footer()` 固定 32px 底栏（"本工具" / "免费使用" 文案，不含联系方式）。
+- **自适应**：高 DPI（`SetProcessDpiAwareness(1)`）；左栏 `PanedWindow` 可拖动；所有 `wraplength` 登记在 `self._wraps`，随窗口宽度重排；图片随宽缩放（`self._imgs`）；窄屏时底栏说明文字隐藏。改 UI 时新增长文本控件记得登记重排，否则窄屏溢出。
+- **SetList**（727 行）：试卷卡片列表，hover/click/滚轮，注意所有回调里 `winfo_exists()` 防后台报错。
+- **主界面进内联目录条**：主界面可展开重新选安装目录，`set_install_dir` 会触发扫描，必须保证 `setlist` 已建。
+- **导出 HTML**：搜 `html` / `导出` 相关方法。
+- **内嵌窗口图标**：模块级 `_ICON_PNG_B64`（128px PNG 的 base64，364 段 96 字符）+ `_icon_bytes()`；`App.__init__` 里 `self._apply_window_icon()`，内部 `iconphoto(True, ...)`，整体 try/except 静默失败。换窗口图标：重新生成 base64 替换该常量（**全程二进制读写**，见"坑"）。
+
+---
+
+## 五、构建与部署
+
+```bash
+PY="<你的 Python 安装路径>"
+
+# 1) 原版（dist/ETSPaperHelper.exe，并尝试拷桌面）
+"$PY" build_exe.py --no-copy     # --no-copy = 不自动拷桌面（桌面 exe 被占用时会失败）
+
+# 2) 混淆版（先 minify 源码到 build_obf/，再打包到 dist_obf/）
+"$PY" make_obf.py
+"$PY" -m PyInstaller --onefile --windowed --name ETSPaperHelper_obf --clean --noconfirm \
+    --distpath dist_obf --workpath build --specpath build_obf \
+    --hidden-import ets_zipdecrypt --collect-submodules ets_zipdecrypt \
+    --icon "C:/绝对路径/app.ico" build_obf/ets_paper_gui.py
+```
+
+部署到桌面（exe 被占用时先改名腾位，PowerShell）：
+
+```powershell
+Move-Item "C:\...\Desktop\ETS试卷助手.exe" "C:\...\Desktop\_旧版ETS试卷助手_可删N_HHmmss.txt" -Force
+[System.IO.File]::Copy("dist\ETSPaperHelper.exe", "C:\...\Desktop\ETS试卷助手.exe", $true)
+```
+
+PyInstaller 完整参数（原版，build_exe.py 内）：
+
+```
+--onefile --windowed --name ETSPaperHelper --clean --noconfirm
+--hidden-import ets_zipdecrypt --collect-submodules ets_zipdecrypt
+--icon app.ico  ets_paper_gui.py
+```
+
+---
+
+## 六、换图标流程
+
+1. 放一张新图（如 `raw.jpg`）；
+2. 生成纯 BMP ico（**最大 128px**，别加 256 档）：
+
+```python
+from PIL import Image
+im = Image.open('raw.jpg').convert('RGBA').resize((128,128), Image.LANCZOS)
+im.save('app.ico', sizes=[(128,128),(64,64),(48,48),(32,32),(16,16)])
+```
+
+3. 重跑构建 → 部署。
+4. 如需同步换**窗口图标**：`python` 生成 128px PNG 的 base64，替换 `ets_paper_gui.py` 里 `_ICON_PNG_B64`。
+
+---
+
+## 七、已知坑（血泪教训，务必看）
+
+1. **PyInstaller 图标 bug**：ico 里含 256×256（Pillow 会把 ≥256 的档存成 PNG 压缩条目）时，PyInstaller 6.22 写 RT_GROUP_ICON 资源目录项会指错位置 → 资源管理器显示默认图标。**ico 只做 ≤128px 的纯 BMP 条目即可**。
+2. **win32ctypes EndUpdateResource 会截断 onefile exe**：改 PyInstaller onefile exe 的资源会把尾部 PKG 归档截掉（17.9MB→437KB，exe 报废）。不要用 Win32 资源 API 改成品 exe；要改就走 `apply_icon.py`（纯 pefile 原地补丁）兜底。
+3. **Windows 文本模式写 base64 会变 CRLF**：把 base64 常量写进源码时，若用文本模式写文件，`\n` 被转 `\r\n`，切片混入 `\r` → `unterminated string literal`。补丁脚本必须全程二进制读写；`b"".join(...)`（不是 `bytes(...)`）。
+4. **`enter_main` 顺序**：必须先 `_build_ui()` 再 `refresh_scan()`，否则 `setlist` 未建报 AttributeError。
+5. **Text tag 不支持 `leading=`**（TclError），别加。
+6. **桌面 exe 被占用**：重打包后直接覆盖会失败（WinError 32），先 `Move-Item` 改名再 Copy。
+7. **ico 的 sizes 参数要元组** `(256,256)`，传 int 会 `TypeError`。
+8. **混淆版**：python-minifier `rename_locals=True` 安全；`rename_globals` 别开（tkinter 回调/动态属性会炸）。混淆后务必 `ast.parse` 自检再打包。
+9. **打包图标路径**：`--specpath` 指到别的目录时，`--icon` 必须给**绝对路径**（PyInstaller 相对 specpath 解析）。
+
+---
+
+## 八、二次开发常见任务速查
+
+| 想做什么 | 改哪里 |
+|---|---|
+| 改免责声明文案 | `AG_SECTIONS`（约 2004 行） |
+| 改底部声明文案 | `_build_footer()` + `AG_SECTIONS` 第四卡 |
+| 支持新的安装目录探测规则 | `detect_install_dirs()` / `_install_score()` 打分表 |
+| 改试卷卡片样式 | `class SetList` |
+| 改题目详情排版 | 主界面右栏（`_build_ui` 内 detail 区）+ `reflow()` |
+| 改导出 HTML 样式 | 搜 `导出` / html 模板字符串 |
+| 支持新卷型字段 | `ets_zipdecrypt.py` 返回结构 + GUI 渲染层 |
+| 换图标 | 见第六节 |
+| 出混淆版 | `make_obf.py` → 打包命令见第五节 |
+
+---
+
+## 九、运行时数据位置
+
+- 程序配置：`%APPDATA%\<作者目录>\config.ini`（见 `CONFIG_DIR`，约 66 行）
+- 讯飞客户端资源：`<安装目录>\temp\resources\...\content_*.zip`

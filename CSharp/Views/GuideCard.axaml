@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:EtsPaperHelper.Views"
+             x:Class="EtsPaperHelper.Views.GuideCard">
+
+  <Border x:Name="Root" Classes="card" Width="340" HorizontalAlignment="Right"
+          VerticalAlignment="Top" Margin="0,74,22,0" Padding="0">
+    <Border.Transitions>
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+      </Transitions>
+    </Border.Transitions>
+
+    <StackPanel>
+
+      <Border Background="{DynamicResource HeaderBrush}" CornerRadius="12,12,0,0" Padding="14,10,10,10">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <views:Icon Grid.Column="0" Kind="spark" Size="17" Fill="White" VerticalAlignment="Center"/>
+          <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="第一次用？三步就够" Foreground="White" FontSize="13.5"
+                       FontWeight="SemiBold"/>
+            <TextBlock Text="看完就可以关了，之后按 F1 也随时能调出来"
+                       Foreground="#C7DBFF" FontSize="11" Margin="0,2,0,0"/>
+          </StackPanel>
+          <Button Grid.Column="2" x:Name="BtnClose" Classes="iconOnDark" Width="26" Height="26"
+                  Padding="0" ToolTip.Tip="不用看了">
+            <views:Icon Kind="close" Size="14" Fill="#DCEBFF"/>
+          </Button>
+        </Grid>
+      </Border>
+
+      <StackPanel Margin="0,14,0,14">
+
+        <Grid ColumnDefinitions="Auto,*" Margin="16,0,16,0">
+          <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                  Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+            <TextBlock Text="1" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                       FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Grid.Column="1" Margin="11,0,0,0" Classes="lead" VerticalAlignment="Center">
+            左边点一套卷，整卷题目、选项、参考答案一起出来
+          </TextBlock>
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*" Margin="16,11,16,0">
+          <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                  Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+            <TextBlock Text="2" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                       FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Grid.Column="1" Margin="11,0,0,0" Classes="lead" VerticalAlignment="Center">
+            想先自己做，点顶栏「隐藏答案」；做完再点一下就回来
+          </TextBlock>
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*" Margin="16,11,16,0">
+          <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                  Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+            <TextBlock Text="3" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                       FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Grid.Column="1" Margin="11,0,0,0" Classes="lead" VerticalAlignment="Center">
+            要留一份就点「导出 HTML」，题目和图片都在一个网页里
+          </TextBlock>
+        </Grid>
+
+        <Border Background="{DynamicResource SubtleBrush}" CornerRadius="9" Padding="11,9" Margin="16,13,16,0">
+          <Grid ColumnDefinitions="Auto,*">
+            <views:Icon Grid.Column="0" Kind="shield" Size="15" Fill="#10B981" VerticalAlignment="Top"
+                        Margin="0,2,0,0"/>
+            <TextBlock Grid.Column="1" Classes="muted">
+              全程只读本机已有的文件，不联网、不改客户端，解密只在内存里做。
+            </TextBlock>
+          </Grid>
+        </Border>
+
+      </StackPanel>
+
+      <Border Padding="16,0,16,14">
+        <Button x:Name="BtnStart" HorizontalAlignment="Stretch">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <views:Icon Kind="check" Size="15" Fill="White" VerticalAlignment="Center"/>
+            <TextBlock Text="知道了，开始看题" Foreground="White" FontSize="13"
+                       VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </Border>
+
+    </StackPanel>
+  </Border>
+</UserControl>
