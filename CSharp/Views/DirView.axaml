@@ -1,0 +1,118 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:EtsPaperHelper.Views"
+             x:Class="EtsPaperHelper.Views.DirView">
+
+  <Grid RowDefinitions="Auto,Auto,*">
+
+    <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}"
+            BorderBrush="{DynamicResource HeaderLineBrush}" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="26,18,22,16">
+
+        <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12"
+                Background="{DynamicResource AccentBrush}" VerticalAlignment="Center">
+          <views:Icon Kind="folder" Size="21" Fill="White"/>
+        </Border>
+
+        <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+          <TextBlock Text="选一下「讯飞 E 听说」的安装目录"
+                     Foreground="{DynamicResource HeaderTitleBrush}" FontSize="19"
+                     FontWeight="SemiBold"/>
+          <TextBlock Text="不知道装哪儿可以直接点「自动选第一个」，选错随时能回来改"
+                     Foreground="{DynamicResource HeaderSubBrush}" FontSize="12" Margin="0,4,0,0"
+                     TextWrapping="Wrap" MaxWidth="520" LineHeight="18"/>
+        </StackPanel>
+
+        <views:Stepper Grid.Column="2" x:Name="Steps" Current="1" VerticalAlignment="Center"/>
+
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Margin="24,16,24,8" Padding="16,14">
+      <Border Classes="card" Padding="0">
+        <StackPanel>
+
+        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="10,10,0,0" Padding="14,11">
+          <Grid ColumnDefinitions="Auto,*">
+            <views:Icon Grid.Column="0" Kind="bulb" Size="16" Fill="{DynamicResource AccentBrush}"
+                        VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="安装目录 = 装「ETS / 讯飞 E 听说」客户端的那个文件夹，里面会有 resources（内容包）和 log 之类的子目录。这一步只挑文件、不改任何东西，选错了不影响系统。"
+                       Foreground="{DynamicResource AccentTextBrush}" FontSize="12" LineHeight="19"
+                       TextWrapping="Wrap" Margin="11,0,0,0" VerticalAlignment="Center"/>
+          </Grid>
+        </Border>
+
+        <StackPanel Margin="18,16,18,0">
+
+          <Grid ColumnDefinitions="*,Auto" x:Name="InputRow">
+            <TextBox Grid.Column="0" x:Name="DirBox" FontFamily="Consolas" FontSize="12.5"
+                     Watermark="例如 C:\Program Files (x86)\ETS，直接粘贴也行"/>
+            <Button Grid.Column="1" Content="浏览…" Classes="outline" Margin="10,0,0,0" x:Name="BtnBrowse"/>
+          </Grid>
+
+          <Border Height="1" Background="#EDF1F6" Margin="0,18,0,16"/>
+
+          <Grid ColumnDefinitions="Auto,*">
+            <views:Icon Grid.Column="0" Kind="search" Size="15" Fill="#94A3B8" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="本机搜到的目录（有勾的表示已找到内容包，单击即可选中；装 D 盘 / E 盘就往下翻）"
+                       FontSize="12.5" Foreground="#475569" Margin="9,0,0,0" VerticalAlignment="Center"
+                       TextWrapping="Wrap" LineHeight="18"/>
+          </Grid>
+
+          <Border Classes="card" Margin="0,10,0,0" Padding="6,4" Background="{DynamicResource SubtleBrush}"
+                  MinHeight="130" MaxHeight="230">
+            <ListBox x:Name="CandList" Background="Transparent" BorderThickness="0"
+                     FontFamily="Consolas" FontSize="12"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="views:CandidateItem">
+                  <Border Padding="8,7" CornerRadius="7" Margin="4,2">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <views:Icon Grid.Column="0" Kind="checkCircle" Size="15" Margin="0,0,9,0"
+                                  Fill="{Binding Mark}"/>
+                      <TextBlock Grid.Column="1" Text="{Binding PathText}" Foreground="#1E293B"
+                                 VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+
+          <TextBlock x:Name="Tip" FontSize="12.5" Margin="0,12,0,0" IsVisible="False"
+                     TextWrapping="Wrap" LineHeight="19"/>
+
+          <Expander Header="扫不到 / 不会找？点开看" Margin="0,14,0,0">
+            <StackPanel Spacing="8" Margin="0,4,0,0">
+              <TextBlock Text="· 想不起来装哪儿：点上面的「浏览…」，从「此电脑」往下逐层点，看到文件夹里有个 resources 或 log 文件夹，就选中它上一级。"
+                         FontSize="12" Foreground="#475569" TextWrapping="Wrap" LineHeight="19"/>
+              <TextBlock Text="· 客户端刚装完还没下题：先在客户端里打开一套卷，等它下载完，再回来点「重新扫描」。"
+                         FontSize="12" Foreground="#475569" TextWrapping="Wrap" LineHeight="19"/>
+              <TextBlock Text="· 装了杀毒软件被拦：本程序只读，不被拦的话一般直接就能扫。仍有问题按 F1 看帮助。"
+                         FontSize="12" Foreground="#475569" TextWrapping="Wrap" LineHeight="19"/>
+            </StackPanel>
+          </Expander>
+
+        </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+
+    <Border Grid.Row="2" Background="White" BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="0,1,0,0" Padding="24,14">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+
+        <Button Grid.Column="0" Content="自动选第一个可用目录" Classes="soft" HorizontalAlignment="Left"
+                MinWidth="190" x:Name="BtnAuto"/>
+
+        <Button Grid.Column="1" Content="退出" Classes="danger" MinWidth="100" Margin="10,0,10,0" x:Name="BtnExit"/>
+        <Button Grid.Column="2" Content="返回上一步" Classes="soft" MinWidth="120" Margin="0,0,10,0"
+                x:Name="BtnBack"/>
+        <Button Grid.Column="3" Content="进入主界面" Background="{DynamicResource AccentBrush}"
+                MinWidth="160" x:Name="BtnEnter"/>
+
+      </Grid>
+    </Border>
+
+  </Grid>
+</UserControl>

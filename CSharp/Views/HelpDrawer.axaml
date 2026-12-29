@@ -1,0 +1,257 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:EtsPaperHelper.Views"
+             x:Class="EtsPaperHelper.Views.HelpDrawer"
+             IsVisible="False"
+             ZIndex="50">
+
+  <Grid>
+
+    <Border Name="Catcher" Background="#0F172A" Opacity="0.34" ZIndex="0"/>
+
+    <!-- 必须 Right，不然抽屉会居中 -->
+    <Border Name="Drawer" Width="440" MaxWidth="520"
+            HorizontalAlignment="Right" VerticalAlignment="Stretch" ZIndex="1"
+            Background="White" CornerRadius="12,0,0,12"
+            BoxShadow="0 0 34 #1400002E">
+
+      <Grid RowDefinitions="Auto,*,Auto">
+
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}" CornerRadius="12,12,0,0"
+                BorderBrush="{DynamicResource HeaderLineBrush}" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,15,14,15">
+            <views:Icon Grid.Column="0" Kind="help" Size="19"
+                        Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="使用帮助" Foreground="{DynamicResource HeaderTitleBrush}"
+                         FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock Text="30 秒上手 · 快捷键 · 常见问题"
+                         Foreground="{DynamicResource HeaderSubBrush}" FontSize="11" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="2" Classes="iconOnDark" Name="BtnClose" ToolTip.Tip="关闭（Esc）">
+              <views:Icon Kind="close2" Size="16" Fill="#475569"/>
+            </Button>
+          </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Background="{DynamicResource SubtleBrush}" Padding="18,14,18,10">
+
+          <StackPanel Spacing="15">
+
+            <StackPanel Spacing="9">
+              <TextBlock Classes="sectionTitle" Text="快速开始"/>
+
+              <Border Classes="card" Padding="13" Background="White">
+                <StackPanel Spacing="10">
+
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                            Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                      <TextBlock Text="1" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                                 FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="首次打开会看到使用协议，勾「我已阅读并同意」后点「同意并继续」。同意过就不会再拦你了，以后一开就直接进入试卷列表。"
+                               FontSize="12.5" Foreground="#334155" TextWrapping="Wrap" LineHeight="19"
+                               Margin="10,0,0,0" VerticalAlignment="Center"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                            Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                      <TextBlock Text="2" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                                 FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="选「讯飞 E 听说」客户端的安装目录。点「自动选第一个」最快，装 D 盘就往下翻找 D 盘那个。"
+                               FontSize="12.5" Foreground="#334155" TextWrapping="Wrap" LineHeight="19"
+                               Margin="10,0,0,0" VerticalAlignment="Center"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                            Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                      <TextBlock Text="3" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                                 FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="左侧点一套卷，右侧就是整卷题目与答案。想自己先做就点顶栏「隐藏答案」，做完再点回来。"
+                               FontSize="12.5" Foreground="#334155" TextWrapping="Wrap" LineHeight="19"
+                               Margin="10,0,0,0" VerticalAlignment="Center"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                            Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                      <TextBlock Text="4" Foreground="{DynamicResource AccentBrush}" FontSize="11"
+                                 FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="听力题点「播放音频」用内置播放器听；要留存就点「导出 HTML」，会存一份完整试卷（含图片、答案）。"
+                               FontSize="12.5" Foreground="#334155" TextWrapping="Wrap" LineHeight="19"
+                               Margin="10,0,0,0" VerticalAlignment="Center"/>
+                  </Grid>
+
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="9">
+              <TextBlock Classes="sectionTitle" Text="快捷键"/>
+
+              <Border Classes="card" Padding="6,8" Background="White">
+                <StackPanel Spacing="1">
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Ctrl + E" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="导出当前套卷为 HTML" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Ctrl + R" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="重新扫描（加新题后）" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Ctrl + D" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="隐藏 / 显示答案（自测用）" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Ctrl + F" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="跳到套卷搜索框" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Ctrl + B" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="展开 / 收起安装目录" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Alt + 1~9" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="直接跳到第 N 套卷" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="空格" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="播放 / 暂停当前音频" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="Esc" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="停止正在播放的音频" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="Auto,*" Margin="11,5,11,5">
+                    <Border Grid.Column="0" Background="{DynamicResource AppBgBrush}" CornerRadius="5" Padding="8,3">
+                      <TextBlock Text="F1" FontSize="11" Foreground="#475569" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="打开 / 关闭本帮助" FontSize="12.5" Foreground="#334155"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                  </Grid>
+
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="9">
+              <TextBlock Classes="sectionTitle" Text="常见问题"/>
+
+              <Border Classes="card" Background="White">
+                <StackPanel>
+
+                  <Expander Header="一套卷都扫不到，是坏了？">
+                    <StackPanel Spacing="7">
+                      <TextBlock Text="· 多半是安装目录选错了。装在 D 盘就选 D 盘那个 ETS 目录，别选成里面的 resources 子目录。"
+                                 FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                      <TextBlock Text="· 点顶栏「目录」换一个，或回到第二步重新选。"
+                                 FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                      <TextBlock Text="· 确认这套卷真的下载过：先在客户端里打开一套卷，等它下完再回来扫描。"
+                                 FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                    </StackPanel>
+                  </Expander>
+
+                  <Expander Header="音频能播吗？要不要装播放器">
+                    <TextBlock Text="不用装任何东西。播放器直接调系统底层的音频接口，本机没有其它播放软件也能放，声音在界面内输出。"
+                               FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                  </Expander>
+
+                  <Expander Header="导出的 HTML 能直接打印吗">
+                    <TextBlock Text="可以。导出的文件自带完整图片与答案，用浏览器打开后直接 Ctrl+P 打印或另存为 PDF。"
+                               FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                  </Expander>
+
+                  <Expander Header="会不会动到我客户端里的数据">
+                    <TextBlock Text="不会。全程只读，解密只在内存里做，不往硬盘写任何解密产物，也不联网、不改客户端、不上传。"
+                               FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                  </Expander>
+
+                  <Expander Header="在全新的 Win10 电脑上能用吗">
+                    <TextBlock Text="能。这是自带运行环境（.NET 9）的单文件程序，拷过去双击就能用，不需要装 .NET、也不需要装 VC++ 运行库。"
+                               FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                  </Expander>
+
+                  <Expander Header="扫得慢 / 报错了，怎么把日志给我看">
+                    <StackPanel Spacing="10">
+                      <TextBlock Text="日志是加密保存的（里面带方法名和调用链，明文放着等于把解密流程送人）。点下面的按钮会把它解密成一份 txt 并自动打开所在文件夹，把那个文件发我就能定位问题。"
+                                 FontSize="12.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="20"/>
+                      <StackPanel Orientation="Horizontal" Spacing="9">
+                        <Button x:Name="BtnDiagLog" Classes="soft" Padding="12,7">
+                          <StackPanel Orientation="Horizontal" Spacing="7">
+                            <views:Icon Kind="export" Size="14" Fill="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text="导出诊断日志" FontSize="12.5"/>
+                          </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnShowAgreement" Classes="soft" Padding="12,7" Content="重新看使用协议"/>
+                      </StackPanel>
+                    </StackPanel>
+                  </Expander>
+
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+          </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#EDF1F6"
+                BorderThickness="0,1,0,0" Padding="16,11,16,13">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <TextBlock Text="主题色" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center"/>
+              <Button Classes="swatch" Background="#2563EB" Name="SwBlue" ToolTip.Tip="蓝"/>
+              <Button Classes="swatch" Background="#4F46E5" Name="SwIndigo" ToolTip.Tip="靛"/>
+              <Button Classes="swatch" Background="#0D9488" Name="SwTeal" ToolTip.Tip="青"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+              <TextBlock Text="本工具仅供个人学习与交流使用" FontSize="11.5" Foreground="#94A3B8"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+      </Grid>
+
+    </Border>
+  </Grid>
+</UserControl>

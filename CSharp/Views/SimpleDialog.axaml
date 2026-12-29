@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:EtsPaperHelper.Views"
+        x:Class="EtsPaperHelper.Views.SimpleDialog"
+        Width="500" Height="240"
+        MinWidth="380" MinHeight="180"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="White">
+
+  <Grid RowDefinitions="Auto,*,Auto">
+
+    <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}" Height="48">
+      <Grid ColumnDefinitions="Auto,*" Margin="20,0,14,0">
+        <views:Icon Grid.Column="0" x:Name="HdIcon" Kind="info" Size="17" Fill="White"
+                    VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1" x:Name="HdTitle" Text="提示" Foreground="White" FontSize="14"
+                   FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+      </Grid>
+    </Border>
+
+    <TextBlock Grid.Row="1" Name="MsgText" Margin="24,18,24,10" TextWrapping="Wrap" LineHeight="21"
+               FontSize="13" Foreground="#334155" VerticalAlignment="Top"/>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="20,0,20,18" x:Name="BtnRow">
+      <Button Grid.Column="0" x:Name="BtnExtra" IsVisible="False" Classes="outline" Width="128"
+              Margin="0,0,10,0" Content="打开文件夹"
+              ToolTip.Tip="打开导出文件所在的文件夹"/>
+      <CheckBox Grid.Column="1" Name="Cb" IsVisible="False" FontSize="12.5" VerticalAlignment="Center"
+                HorizontalAlignment="Left"/>
+      <Button Grid.Column="3" Content="取消" Classes="outline" Width="112" Margin="0,0,10,0" Name="BtnNo"/>
+      <Button Grid.Column="4" Content="确定" Width="112" Name="BtnYes"
+              Background="{DynamicResource AccentBrush}"/>
+    </Grid>
+
+  </Grid>
+</Window>
